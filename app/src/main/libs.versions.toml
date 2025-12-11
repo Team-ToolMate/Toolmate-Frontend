@@ -1,0 +1,5 @@
+toml
+[versions]
+# ... other versions
+navigationRuntimeKtx = "2.9.6"
+navigationCompose = "2.9.6" # Add this line
