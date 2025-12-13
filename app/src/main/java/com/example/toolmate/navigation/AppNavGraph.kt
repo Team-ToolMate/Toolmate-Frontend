@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.toolmate.ui.welcome.OnboardingScreen
+import com.example.toolmate.ui.onboarding.OnboardingScreen
 import com.example.toolmate.ui.auth.LoginScreen
 import com.example.toolmate.ui.auth.RegisterScreen
 
@@ -17,14 +17,48 @@ fun AppNavGraph(navController: NavHostController) {
         composable("onboarding") {
             OnboardingScreen(
                 onGetStartedClick = {
-                    navController.navigate("login")
+                    navController.navigate("register")
                 },
                 onSignInClick = {
-                    navController.navigate("register")
+                    navController.navigate("login")
+                }
+
+            )
+        }
+
+        composable("register") {
+            RegisterScreen(
+                onRegisterSuccess = {
+                    navController.navigate("home") {
+                        popUpTo("onboarding") { inclusive = true }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.navigate("login") {
+                        popUpTo("register") { inclusive = true }
+                    }
+                },
+                onBackClick = {
+                    navController.navigate("onboarding")
                 }
             )
         }
-        composable("login") { LoginScreen() }
-        composable("register") { RegisterScreen() }
+        composable("login"){
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate("home") {
+                        popUpTo("onboarding") { inclusive = true }
+                    }
+                },
+                onNavigateToRegister = {
+                    navController.navigate("register")
+                },
+                onForgotPasswordClick = {
+                    navController.navigate("forgotPassword")
+                }
+            )
+        }
     }
+
+
 }

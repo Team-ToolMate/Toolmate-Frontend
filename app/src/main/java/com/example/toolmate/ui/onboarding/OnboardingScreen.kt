@@ -1,38 +1,37 @@
-package com.example.toolmate.ui.welcome
-
+package com.example.toolmate.ui.onboarding
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.toolmate.R
-
-
-
+import com.example.toolmate.ui.theme.CustomShapes
+import com.example.toolmate.ui.theme.ToolmateTheme
 
 @Composable
 fun OnboardingScreen(
     onGetStartedClick: () -> Unit = {},
     onSignInClick: () -> Unit = {}
 ) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
         Card(
             modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(),
-            shape = RoundedCornerShape(24.dp),
+                .fillMaxSize()
+                .statusBarsPadding()  // Add padding for status bar
+                .navigationBarsPadding(),  // Add padding for navigation bar
+            shape = CustomShapes.CardShape,
             colors = CardDefaults.cardColors(
-                containerColor = Color.White
+                containerColor = MaterialTheme.colorScheme.surface
             ),
             elevation = CardDefaults.cardElevation(
                 defaultElevation = 0.dp
@@ -41,7 +40,7 @@ fun OnboardingScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(10.dp),
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -50,27 +49,29 @@ fun OnboardingScreen(
                 // App title
                 Text(
                     text = "ToolMate",
-                    fontSize = 60.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    style = MaterialTheme.typography.displayLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Illustration placeholder
-                // Replace with your actual illustration
+                // Illustration
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
                     contentAlignment = Alignment.Center
                 ) {
-
-                     Image(
-                         painter = painterResource(id = R.drawable.onboard_art),
-                         contentDescription = "Illustration",
-                         modifier = Modifier.size(width =400.dp , height=1000.dp ))
-
+                    Image(
+                        painter = painterResource(
+                            id = if (isSystemInDarkTheme())
+                                R.drawable.onboard_art_dark
+                            else
+                                R.drawable.onboard_art_light
+                        ),
+                        contentDescription = "Tool sharing illustration",
+                        modifier = Modifier.size(width =300.dp , height = 500.dp)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -82,18 +83,16 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = "Share More. Spend Less.",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2C2C2C),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "Borrow tools from your neighbours, save money and build a strong community",
-                        fontSize = 14.sp,
-                        color = Color(0xFF666666),
-                        textAlign = TextAlign.Center,
-                        lineHeight = 20.sp
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
                     )
                 }
 
@@ -105,16 +104,15 @@ fun OnboardingScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = CustomShapes.ButtonShape,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFFC107)
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Text(
                         text = "Get Started",
-                        color = Color.Black,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        style = MaterialTheme.typography.labelLarge
                     )
                 }
 
@@ -127,8 +125,8 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = "Already have an account? ",
-                        fontSize = 14.sp,
-                        color = Color(0xFF999999)
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     TextButton(
                         onClick = onSignInClick,
@@ -136,9 +134,8 @@ fun OnboardingScreen(
                     ) {
                         Text(
                             text = "Sign In",
-                            fontSize = 14.sp,
-                            color = Color(0xFF2C2C2C),
-                            fontWeight = FontWeight.SemiBold
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary  // Changed to primary color for better visibility
                         )
                     }
                 }
@@ -147,10 +144,26 @@ fun OnboardingScreen(
             }
         }
     }
+}
 
-// Preview
-@Preview(showBackground = true)
+// Light mode preview
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun OnboardingScreenPreview() {
-    OnboardingScreen()
+    ToolmateTheme {
+        OnboardingScreen()
+    }
+}
+
+// Dark mode preview
+@Preview(
+    showBackground = true,
+    showSystemUi = true,
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun OnboardingScreenDarkPreview() {
+    ToolmateTheme(darkTheme = true) {
+        OnboardingScreen()
+    }
 }
